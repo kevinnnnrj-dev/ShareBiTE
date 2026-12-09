@@ -1,0 +1,133 @@
+
+<div class="min-h-screen bg-stone-50">
+  <div class="mx-auto max-w-7xl px-5 py-10">
+
+    <div class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-700">ShareBite Dashboard</p>
+      <h1 class="mt-2 text-3xl font-bold text-emerald-950">My Requests</h1>
+      <p class="mt-2 text-sm text-stone-500">Track your food requests and their current status.</p>
+    </div>
+
+    <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-stone-500">Total Requests</p>
+        <h2 class="mt-2 text-3xl font-bold text-emerald-950">{{total()}}</h2>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-stone-500">Pending</p>
+        <h2 class="mt-2 text-3xl font-bold text-amber-600">{{pending()}}</h2>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-stone-500">Approved</p>
+        <h2 class="mt-2 text-3xl font-bold text-blue-600">{{approved()}}</h2>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-stone-500">Completed</p>
+        <h2 class="mt-2 text-3xl font-bold text-green-600">{{completed()}}</h2>
+      </div>
+    </div>
+
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-xl font-bold text-emerald-950">Your food requests</h2>
+      <div class="flex flex-wrap gap-2">
+        <button (click)="filter.set('All')" class="rounded-lg px-4 py-2 text-xs font-semibold"
+          [class.bg-emerald-700]="filter()==='All'" [class.text-white]="filter()==='All'"
+          [class.bg-white]="filter()!=='All'">All</button>
+
+        <button (click)="filter.set('Pending')"
+          class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold"
+          [class.bg-emerald-700]="filter()==='Pending'" [class.text-white]="filter()==='Pending'">Pending</button>
+
+        <button (click)="filter.set('Approved')"
+          class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold"
+          [class.bg-emerald-700]="filter()==='Approved'" [class.text-white]="filter()==='Approved'">Approved</button>
+
+        <button (click)="filter.set('Completed')"
+          class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold"
+          [class.bg-emerald-700]="filter()==='Completed'" [class.text-white]="filter()==='Completed'">Completed</button>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      @for(item of filteredRequests(); track item.requestId) {
+      <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+        <div class="flex flex-col sm:flex-row">
+
+          <div class="h-48 shrink-0 bg-emerald-50 sm:h-auto sm:w-52">
+            <img [src]="'https://localhost:7192/' + item.donation?.foodImg"
+              [alt]="item.donation?.foodName" class="h-full w-full object-cover">
+          </div>
+
+          <div class="flex-1 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                {{item.donation?.foodType}}
+              </span>
+
+              <span class="rounded-full px-3 py-1 text-xs font-bold"
+                [class.bg-amber-100]="item.status==='Pending'"
+                [class.text-amber-700]="item.status==='Pending'"
+                [class.bg-blue-100]="item.status==='Approved'"
+                [class.text-blue-700]="item.status==='Approved'"
+                [class.bg-green-100]="item.status==='Completed'"
+                [class.text-green-700]="item.status==='Completed'">
+                {{item.status}}
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-xl font-bold text-emerald-950">
+              {{item.donation?.foodName}}
+            </h3>
+
+            <div class="mt-4 grid gap-3 text-sm text-stone-600 sm:grid-cols-2">
+              <p>📦 Requested: <strong>{{item.requestedQuantity}}</strong></p>
+              <p>📍 {{item.donation?.donorArea}}, {{item.donation?.donorDistrict}}</p>
+              <p>📅 Request Date: {{item.requestDate | date:'dd MMM yyyy'}}</p>
+            </div>
+
+            @if(item.status==='Approved') {
+              <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-bold text-emerald-900">Pickup Verification OTP</p>
+                    <p class="mt-1 text-xs text-stone-600">Share this code with the volunteer during pickup.</p>
+                  </div>
+                  <span class="rounded-lg border border-emerald-200 bg-white px-4 py-2 text-xl font-bold tracking-widest text-emerald-900">
+                    {{item.donation?.otp || '----'}}
+                  </span>
+                </div>
+              </div>
+            }
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+              <p class="text-xs text-stone-400">Request ID: #SB-00{{item.requestId}}</p>
+
+              @if(item.status==='Pending') {
+                <button type="button"
+                  class="rounded-lg border border-red-200 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50">
+                  Cancel Request
+                </button>
+              } @else if(item.status==='Approved') {
+                <span class="text-xs font-semibold text-blue-700">Waiting for pickup</span>
+              } @else {
+                <span class="text-xs font-semibold text-green-700">Food received successfully ✓</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+      } @empty {
+        <div class="rounded-2xl border border-stone-200 bg-white p-10 text-center">
+          <h3 class="text-lg font-semibold text-emerald-950">No requests found</h3>
+          <p class="mt-2 text-sm text-stone-500">You haven't made any requests in this category.</p>
+        </div>
+      }
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-emerald-950 p-6 text-center text-white">
+      <h2 class="text-xl font-bold">Every request makes a difference.</h2>
+      <p class="mt-2 text-sm text-emerald-200">Thank you for being part of the ShareBite community.</p>
+    </div>
+
+  </div>
+</div>

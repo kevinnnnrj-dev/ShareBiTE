@@ -1,0 +1,118 @@
+<div class="min-h-screen bg-stone-50 px-4 py-8">
+  <div class="mx-auto max-w-5xl">
+
+    <button
+      routerLink="/Donor/donorDonations"
+      class="mb-6 text-sm font-semibold text-emerald-800">
+      ← Back to Donations
+    </button>
+
+    @for (item of data(); track item.donationId) {
+
+      <div class="overflow-hidden rounded-2xl bg-white shadow-sm">
+
+        <div class="grid lg:grid-cols-2">
+
+          <div class="h-80 bg-emerald-50 lg:h-full">
+            <img
+              [src]="imageUrl + item.foodImg"
+              [alt]="item.foodName"
+              class="h-full w-full object-cover">
+          </div>
+
+          <div class="p-6 lg:p-8">
+
+            <div class="flex items-center justify-between gap-3">
+
+              <span class="rounded-full bg-emerald-900 px-3 py-1 text-xs font-semibold text-white">
+                {{ item.foodType }}
+              </span>
+
+              <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                {{ item.foodStatus }}
+              </span>
+
+            </div>
+
+            <h1 class="mt-5 text-3xl font-bold text-emerald-950">
+              {{ item.foodName }}
+            </h1>
+
+            <p class="mt-2 text-sm text-stone-500">
+              Food donation available for pickup
+            </p>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+
+              <div class="rounded-xl bg-stone-50 p-4">
+                <p class="text-xs text-stone-500">Quantity</p>
+                <p class="mt-1 text-lg font-bold text-emerald-950">
+                  {{ item.foodQuantity }}
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-stone-50 p-4">
+                <p class="text-xs text-stone-500">Perishable</p>
+                <p class="mt-1 text-lg font-bold text-emerald-950">
+                  {{ item.foodPerishable ? 'Yes' : 'No' }}
+                </p>
+              </div>
+
+            </div>
+
+            @if (item.foodPerishable && item.foodExpiryDate) {
+              <div class="mt-4 rounded-xl bg-amber-50 p-4">
+                <p class="text-xs text-amber-700">
+                  Expiry Date
+                </p>
+
+                <p class="mt-1 font-bold text-amber-900">
+                  {{ item.foodExpiryDate | date:'dd MMM yyyy' }}
+                </p>
+              </div>
+            }
+
+            <div class="mt-6 border-t border-stone-200 pt-5">
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                Pickup Location
+              </p>
+
+              <p class="mt-2 text-sm font-medium text-stone-700">
+                📍 {{ item.donorArea }}, {{ item.donorDistrict }}
+              </p>
+
+              <p class="mt-1 text-sm text-stone-500">
+                PIN: {{ item.donorPincode }}
+              </p>
+
+            </div>
+
+            <div class="mt-6 border-t border-stone-200 pt-5">
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                Description
+              </p>
+
+              <p class="mt-2 text-sm leading-6 text-stone-600">
+                {{ item.foodDes }}
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="mt-7 w-full rounded-xl bg-emerald-900 px-5 py-3 text-sm font-semibold text-white">
+              Request Food
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+</div>

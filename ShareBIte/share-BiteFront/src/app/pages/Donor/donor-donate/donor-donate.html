@@ -1,0 +1,163 @@
+<div class="min-h-screen bg-stone-50 px-4 py-8">
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-7 flex items-start gap-4">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-900 text-2xl text-white">🍴</div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Share What Matters</p>
+        <h1 class="mt-1 text-3xl font-bold text-emerald-950">Add Donation</h1>
+        <p class="mt-1 text-sm text-stone-600">Share food with someone in need.</p>
+      </div>
+    </div>
+
+    <form [formGroup]="donationForm" (ngSubmit)="createDonation()" class="rounded-xl bg-white p-6 shadow-sm">
+      <div class="space-y-5">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-stone-700">Food Name</label>
+          <input type="text" formControlName="foodName" placeholder="Eg: Rice and Curry" class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-emerald-900">
+          @if (donationForm.controls.foodName.touched && donationForm.controls.foodName.invalid) {
+            <p class="mt-1 text-xs text-red-600">Food name is required.</p>
+          }
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="mb-1 block text-sm font-medium text-stone-700">Food Type</label>
+            <select formControlName="foodType" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
+              <option value="">Select type</option>
+              <option value="Cooked Food">Cooked Food</option>
+              <option value="Packaged Food">Packaged Food</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Bakery Items">Bakery Items</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-medium text-stone-700">Quantity</label>
+            <input type="number" formControlName="quantity" min="1" placeholder="Eg: 10" class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-2 block text-sm font-medium text-stone-700">Is the food perishable?</label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="radio" formControlName="isPerishable" [value]="true">
+              Yes
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="radio" formControlName="isPerishable" [value]="false">
+              No
+            </label>
+          </div>
+        </div>
+
+        @if (donationForm.controls.isPerishable.value === true) {
+          <div>
+            <label class="mb-1 block text-sm font-medium text-stone-700">Expiry Date</label>
+            <input type="date" formControlName="expiryDate" [min]="getToday()" class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm">
+          </div>
+        }
+
+        <div>
+          <label class="mb-1 block text-sm font-medium text-stone-700">Description</label>
+          <textarea formControlName="description" rows="3" placeholder="Describe the food..." class="w-full resize-none rounded-lg border border-stone-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-sm font-medium text-stone-700">Food Photo</label>
+          <input type="file" accept="image/*" (change)="selectImage($event)" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
+          @if (donationForm.controls.foodImage.value) {
+            <p class="mt-2 text-xs text-stone-500">Selected: {{ donationForm.controls.foodImage.value?.name }}</p>
+          }
+        </div>
+
+        <div class="border-t border-stone-200 pt-5">
+          <h2 class="font-semibold text-emerald-950">Pickup Location</h2>
+          <p class="mb-3 mt-1 text-xs text-stone-500">Select where the volunteer should collect the food.</p>
+
+          @if (!locationSelected) {
+            <button type="button" (click)="openMap()" class="w-full rounded-lg border border-dashed border-emerald-900 px-4 py-3 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">
+              📍 Select Location
+            </button>
+          }
+
+          @if (locationSelected) {
+            <div class="rounded-lg bg-emerald-50 p-4">
+              <div class="flex justify-between">
+                <div>
+                  <p class="text-xs text-stone-500">Pickup Location</p>
+                  <p class="font-semibold text-emerald-950">{{ donationForm.controls.area.value }}</p>
+                  <p class="text-sm text-stone-600">{{ donationForm.controls.district.value }}</p>
+                  <p class="text-sm text-stone-600">{{ donationForm.controls.pincode.value }}</p>
+                </div>
+                <button type="button" (click)="changeLocation()" class="text-xs font-semibold text-emerald-900">Change</button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <label class="flex items-start gap-2 rounded-lg bg-emerald-50 p-3">
+          <input type="checkbox" formControlName="foodSafety" class="mt-1">
+          <span class="text-xs text-stone-600">I confirm that the food is safe for consumption and has been prepared and stored hygienically.</span>
+        </label>
+
+        <button type="submit" class="w-full rounded-lg bg-emerald-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
+          Create Donation
+        </button>
+      </div>
+
+      @if (showMap) {
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+          <div class="w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl">
+            <div class="mb-4 flex items-start justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emerald-950">Select Pickup Location</h2>
+                <p class="mt-1 text-xs text-stone-500">Click on the map to select the pickup location.</p>
+              </div>
+              <button type="button" (click)="closeMap()" class="text-xl text-stone-500 hover:text-stone-800">✕</button>
+            </div>
+
+            <div #mapContainer class="h-72 w-full overflow-hidden rounded-lg border border-stone-200"></div>
+
+            @if (loadingLocation) {
+              <div class="mt-3 rounded-lg bg-emerald-50 px-3 py-2">
+                <p class="text-xs text-emerald-900">📍 Getting location details...</p>
+              </div>
+            }
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div>
+                <label class="mb-1 block text-xs font-medium text-stone-600">Area</label>
+                <input type="text" formControlName="area" readonly placeholder="Area" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-sm">
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-medium text-stone-600">District</label>
+                <input type="text" formControlName="district" readonly placeholder="District" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-sm">
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-medium text-stone-600">Pincode</label>
+                <input type="text" formControlName="pincode" readonly placeholder="Pincode" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-sm">
+              </div>
+            </div>
+
+            @if (locationPicked) {
+              <p class="mt-2 text-xs text-stone-400">{{ latitude }}, {{ longitude }}</p>
+            }
+
+            <button type="button" (click)="confirmLocation()" [disabled]="!locationPicked || loadingLocation" class="mt-4 w-full rounded-lg bg-emerald-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">
+              @if (loadingLocation) {
+                Getting Location...
+              } @else {
+                Confirm Location
+              }
+            </button>
+          </div>
+        </div>
+      }
+    </form>
+  </div>
+</div>

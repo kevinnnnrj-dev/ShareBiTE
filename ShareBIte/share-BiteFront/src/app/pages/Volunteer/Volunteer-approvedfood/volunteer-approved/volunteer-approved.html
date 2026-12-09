@@ -1,0 +1,160 @@
+<div class="min-h-screen bg-[#f7f8f4] px-4 py-10 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+
+        <!-- Header -->
+        <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+                <div
+                    class="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
+                    <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                    Volunteer Dashboard
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+                    Collect Food<span class="text-emerald-700">.</span>
+                </h1>
+                <p class="mt-2 text-sm text-stone-500">Collect approved food donations from donors and verify them using
+                    OTP.</p>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-100 bg-white px-5 py-3 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Your responsibility</p>
+                <p class="mt-1 text-sm font-bold text-emerald-800">Every collection makes a difference ♡</p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Ready to Collect</p>
+                <p class="mt-2 text-3xl font-extrabold text-emerald-800">{{ data().length }}</p>
+                <p class="mt-1 text-xs text-stone-400">Approved donations</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Food</p>
+                <p class="mt-2 text-3xl font-extrabold text-stone-900">{{ data().length }}</p>
+                <p class="mt-1 text-xs text-stone-400">Food collections</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Verification</p>
+                <p class="mt-2 text-3xl font-extrabold text-amber-600">OTP</p>
+                <p class="mt-1 text-xs text-stone-400">Required at pickup</p>
+            </div>
+        </div>
+
+        <!-- Section -->
+        <div class="mb-5">
+            <h2 class="text-lg font-bold text-stone-800">Approved Donations</h2>
+            <p class="mt-1 text-xs text-stone-400">Visit the donor and verify the OTP before collecting food.</p>
+        </div>
+
+        <!-- Dynamic Cards -->
+        <div class="space-y-5">
+
+            @for (item of data(); track item.requestId) {
+            <div class="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+                <div class="flex flex-col md:flex-row">
+
+                    <!-- Food Image -->
+                    <div class="relative h-56 w-full shrink-0 overflow-hidden bg-stone-100 md:h-auto md:w-64">
+                        <img [src]="imageUrl + item.foodImg" class="h-full w-full object-cover" alt="Food image">
+                        <span
+                            class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-emerald-800">
+                            {{ item.foodType }}
+                        </span>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="flex-1 p-5 sm:p-7">
+
+                        <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+                                    Collection #{{ item.requestId }}
+                                </p>
+                                <h3 class="mt-1 text-2xl font-extrabold text-stone-900">
+                                    {{ item.foodName }}
+                                </h3>
+                            </div>
+
+                            <span class="rounded-full bg-amber-100 px-3 py-2 text-xs font-bold text-amber-800">
+                                Ready to Collect
+                            </span>
+                        </div>
+
+                        <!-- Information -->
+                        <div class="grid grid-cols-1 gap-4 rounded-2xl bg-stone-50 p-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                            <div>
+                                <p class="text-xs text-stone-400">Donor Name</p>
+                                <p class="mt-1 text-sm font-bold text-stone-800">👤 {{ item.donorName }}</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-stone-400">Food Quantity</p>
+                                <p class="mt-1 text-sm font-bold text-stone-800">{{ item.foodQuantity }}</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-stone-400">Request Date</p>
+                                <p class="mt-1 text-sm font-bold text-stone-800">
+                                    {{ item.requestDate | date:'dd MMM yyyy' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-stone-400">Phone Number</p>
+                                <p class="mt-1 text-sm font-bold text-stone-800">{{ item.donorPhone }}</p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="text-xs text-stone-400">Pickup Location</p>
+                                <p class="mt-1 text-sm font-bold text-stone-800">
+                                    📍 {{ item.donorArea }}, {{ item.donorDistrict }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- OTP -->
+                        <div
+                            class="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                                    Donor Collection OTP
+                                </p>
+                                <p class="mt-1 text-xs text-emerald-800">
+                                    Ask the donor for this OTP to verify collection.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <input type="number" [value]="otp()" (input)="otp.set($any($event.target).value)" oninput="this.value=this.value.slice(0,4)" class="w-36 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-center text-2xl font-extrabold tracking-[0.3em] text-emerald-900 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Action -->
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-xs text-stone-400">Verify the OTP before accepting the food.</p>
+                            <button (click)="otpverify(item)"
+                                class="rounded-xl bg-emerald-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-900">
+                                Verify & Collect ✓
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            } @empty {
+            <div class="rounded-3xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-4xl">
+                    🍲</div>
+                <h3 class="text-xl font-bold text-stone-800">No Food Collections Yet</h3>
+                <p class="mx-auto mt-2 max-w-sm text-sm text-stone-500">
+                    There are currently no approved food donations waiting for collection.
+                </p>
+            </div>
+            }
+
+        </div>
+    </div>
+</div>

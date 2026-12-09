@@ -1,0 +1,58 @@
+
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Share_BiteBack.Interface;
+using Share_BiteBack.Model.Master;
+using Share_BiteBack.Service;
+using System.Data;
+using System.Text;
+
+var builder=WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<IAuth,AuthSevice>();
+builder.Services.AddScoped<IDonor,DonorService>();
+builder.Services.AddScoped<IFoodseeker,FoodSeekerService>();
+builder.Services.AddScoped<IVolunteer, VolunteerService>();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<IDbConnection>(x=>new SqlConnection(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<MasterModel>(x=>x.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+builder.Services.AddCors(x=>x.AddPolicy("app",policy=>policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options=>
+{
+    options.TokenValidationParameters=new TokenValidationParameters
+    {
+        ValidateIssuer=true,
+        ValidateAudience=true,
+        ValidateLifetime=true,
+        ValidateIssuerSigningKey=true,
+        ValidIssuer=builder.Configuration["Jwt:Issuer"],
+        ValidAudience=builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+    };
+});
+
+var app=builder.Build();
+
+if(app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseCors("app");
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();

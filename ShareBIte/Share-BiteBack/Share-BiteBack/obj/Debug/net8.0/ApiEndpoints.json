@@ -1,0 +1,340 @@
+[
+  {
+    "ContainingType": "Share_BiteBack.Controllers.AuthController",
+    "Method": "CreateUserAsync",
+    "RelativePath": "api/Auth/CreateUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usermodel",
+        "Type": "Share_BiteBack.DTO.AuthDTO\u002BUsersModelDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.AuthController",
+    "Method": "LoginUserAsync",
+    "RelativePath": "api/Auth/LoginUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "logres",
+        "Type": "Share_BiteBack.DTO.AuthDTO\u002BLoginRes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.DonorController",
+    "Method": "CreateDonationAsync",
+    "RelativePath": "api/Donor/CreateDonorDonation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "donationId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "userName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodType",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodQuantity",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodPerishable",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "otp",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodExpiryDate",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodDes",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "FoodImage",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodImg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "donorArea",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "donorPincode",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "donorDistrict",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "foodStatus",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.DonorController",
+    "Method": "donorPasswordChange",
+    "RelativePath": "api/Donor/donorPasswordChange",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "Share_BiteBack.DTO.PasswordChangeDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.DonorController",
+    "Method": "GetAllDonationbyId",
+    "RelativePath": "api/Donor/GetAllDonationById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "donationId",
+        "Type": "Share_BiteBack.DTO.DonorId",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.DonorController",
+    "Method": "getAllDonations",
+    "RelativePath": "api/Donor/getAllDonationCount",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.DonorController",
+    "Method": "GetAllDonations",
+    "RelativePath": "api/Donor/GetAllDonations",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dname",
+        "Type": "Share_BiteBack.DTO.Dname",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.FoodSeekerController",
+    "Method": "AllRequestFood",
+    "RelativePath": "api/FoodSeeker/AllRequestedFood",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.FoodSeekerController",
+    "Method": "donorPasswordChange",
+    "RelativePath": "api/FoodSeeker/FoodseekerPasswordChange",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "Share_BiteBack.DTO.PasswordChangeDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.FoodSeekerController",
+    "Method": "FoodSeekerMyfoods",
+    "RelativePath": "api/FoodSeeker/getallfoods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.FoodSeekerController",
+    "Method": "RequestFood",
+    "RelativePath": "api/FoodSeeker/requestfood",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "Share_BiteBack.DTO.FoodRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "AllApprovedFoods",
+    "RelativePath": "api/Volunteer/allapprovedFoods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "AllCollectFoods",
+    "RelativePath": "api/Volunteer/allcollectFoods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "AllPendingFoods",
+    "RelativePath": "api/Volunteer/allpendingFoods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "AllTypeFoodsAsync",
+    "RelativePath": "api/Volunteer/allTypeFoods",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "pendingtoApprove",
+    "RelativePath": "api/Volunteer/PendingToApprove",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "Rejectfoodrequest",
+    "RelativePath": "api/Volunteer/RejectRequest/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "verifyDonorotp",
+    "RelativePath": "api/Volunteer/VerifyDonorOtp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dotp",
+        "Type": "Share_BiteBack.DTO.donorverify",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Share_BiteBack.Controllers.VolunteerController",
+    "Method": "verifyfoodseekerotp",
+    "RelativePath": "api/Volunteer/VerifyfoodseekerOtp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "fotp",
+        "Type": "Share_BiteBack.DTO.foodseekerverify",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

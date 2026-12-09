@@ -1,0 +1,6 @@
+@Share_BiteBack_HostAddress = http://localhost:5285
+
+GET {{Share_BiteBack_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

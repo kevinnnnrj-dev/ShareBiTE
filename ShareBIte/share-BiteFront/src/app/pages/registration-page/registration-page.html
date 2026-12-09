@@ -1,0 +1,254 @@
+<form [formGroup]="userModel" 
+    class="flex min-h-[calc(100vh-70px)] w-full items-center justify-center px-5 py-4 text-stone-900">
+
+    <div class="grid w-full max-w-5xl scale-[0.98] overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+
+        <div class="hidden bg-[lab(34.0331%_-30.9188_26.133)] p-8 text-white md:flex md:flex-col md:justify-between">
+
+            <div>
+
+                <a href="#home" class="flex items-center gap-3">
+
+                    <span
+                        class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-emerald-700">
+                        SB
+                    </span>
+
+                    <span class="text-xl font-bold">
+                        Share-Bite
+                    </span>
+
+                </a>
+
+                <div class="mt-16">
+
+                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+                        Join the movement
+                    </p>
+
+                    <h1 class="mt-4 text-4xl font-bold leading-tight">
+                        Make room for everyone at the table.
+                    </h1>
+
+                    <p class="mt-5 max-w-sm leading-7 text-white/75">
+                        Create your Share-Bite account and help connect good food
+                        with people who need it most.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="text-sm text-white/60">
+                Food is better when it is shared.
+            </p>
+
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10">
+
+            <div class="mx-auto max-w-md">
+
+                <div class="mb-6 md:hidden">
+
+                    <a href="#home" class="flex items-center gap-3">
+
+                        <span
+                            class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white">
+                            SB
+                        </span>
+
+                        <span class="text-xl font-bold text-emerald-950">
+                            Share-Bite
+                        </span>
+
+                    </a>
+
+                </div>
+
+                <div>
+
+                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">
+                        Create an account
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-emerald-950">
+                        Welcome to Share-Bite.
+                    </h2>
+
+                    <p class="mt-2 text-sm text-stone-600">
+                        Start sharing food and making a difference today.
+                    </p>
+
+                </div>
+
+                <div class="mt-6 space-y-4">
+
+                    <div>
+
+                        <label for="name" class="mb-1.5 block text-sm font-semibold text-emerald-950">
+                            Full name
+                        </label>
+
+                        <input id="name" type="text" name="userName" formControlName="userName" placeholder="Enter your full name"
+                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
+                        <div class="text-red-700">
+                            @if (userModel.controls['userName'].touched) {
+                                @if (userModel.controls['userName'].errors?.['required']) {
+                                    <p class="text-sm">Name is required.</p>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+
+                        <label for="email" class="mb-1.5 block text-sm font-semibold text-emerald-950">
+                            Email address
+                        </label>
+
+                        <input id="email" type="email" name="userEmail" formControlName="userEmail" placeholder="you@example.com"
+                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
+                        <div class="text-red-700">
+                            @if (userModel.controls['userEmail'].touched) {
+                                @if (userModel.controls['userEmail'].errors?.['required']) {
+                                    <p class="text-sm">Email is required.</p>
+                                }
+                                @if (userModel.controls['userEmail'].errors?.['email']) {
+                                    <p class="text-sm">Please enter a valid email address.</p>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+
+                        <label for="password" class="mb-1.5 block text-sm font-semibold text-emerald-950">
+                            Password
+                        </label>
+
+                        <input id="password" type="password" formControlName="userPassword" placeholder="Create a password"
+                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
+
+                        <div class="text-red-700">
+                            @if (userModel.controls['userPassword'].touched) {
+                                @if (userModel.controls['userPassword'].errors?.['required']) {
+                                    <p class="text-sm">Password is required.</p>
+                                }
+                                @if (userModel.controls['userPassword'].errors?.['minlength']) {
+                                    <p class="text-sm">Password must be at least 6 characters long.</p>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+
+                        <p class="mb-2 text-sm font-semibold text-emerald-950">
+                            Select your role
+                        </p>
+                        
+                        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+
+                            <label
+                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-stone-700 transition hover:border-emerald-700">
+
+                                <input type="radio" formControlName="userRole" value="Food Seeker"
+                                    class="h-4 w-4 accent-emerald-700" />
+
+                                <span>
+                                    Food Seeker
+                                </span>
+
+                            </label>
+
+                            <label
+                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-stone-700 transition hover:border-emerald-700">
+
+                                <input type="radio" formControlName="userRole" value="Donor"
+                                    class="h-4 w-4 accent-emerald-700" />
+
+                                <span>
+                                    Donor
+                                </span>
+
+                            </label>
+
+                            <label
+                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-stone-700 transition hover:border-emerald-700">
+
+                                <input type="radio" formControlName="userRole" value="Volunteer"
+                                    class="h-4 w-4 accent-emerald-700" />
+
+                                <span>
+                                    Volunteer
+                                </span>
+
+                            </label>
+
+                            <label
+                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-sm text-stone-700 transition hover:border-emerald-700">
+
+                                <input type="radio" formControlName="userRole" value="Admin"
+                                    class="h-4 w-4 accent-emerald-700" />
+
+                                <span>
+                                    Admin
+                                </span>
+
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <label class="flex items-start gap-3 text-sm leading-5 text-stone-600">
+
+                        <input type="checkbox" formControlName="userTerms"
+                            class="mt-0.5 h-4 w-4 rounded border-stone-300 accent-emerald-700" />
+
+                        <span>
+
+                            I agree to the
+
+                            <a href="#terms" class="font-semibold text-emerald-700">
+                                Terms of Service
+                            </a>
+
+                            and
+
+                            <a href="#privacy" class="font-semibold text-emerald-700">
+                                Privacy Policy
+                            </a>.
+
+                        </span>
+
+                    </label>
+
+                    <button type="submit"
+                    [disabled]="userModel.invalid"  (click)="onCreateUser()"   class="w-full rounded-xl bg-[lab(34.0331%_-30.9188_26.133)] px-5 py-3 font-semibold text-white transition hover:bg-[lab(34.0331%_-30.9188_26.133)]/90">
+
+                        Create account
+
+                    </button>
+
+                </div>
+
+                <p class="mt-5 text-center text-sm text-stone-600">
+
+                    Already have an account?
+
+                    <a routerLink="/login-page" class="font-semibold text-emerald-700 hover:text-emerald-800">
+
+                        Sign in
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

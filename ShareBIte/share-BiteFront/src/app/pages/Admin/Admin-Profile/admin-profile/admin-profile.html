@@ -1,0 +1,109 @@
+
+<div class="min-h-screen bg-stone-50 px-4 py-8">
+  <div class="mx-auto max-w-5xl">
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-stone-900">My Profile</h1>
+      <p class="mt-1 text-sm text-stone-500">Manage your administrator information and account security</p>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+
+      <div class="bg-emerald-900 px-6 py-8 text-white">
+        <div class="flex flex-wrap items-center gap-5">
+          <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white text-3xl font-bold text-emerald-900">
+            {{initial()}}
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">{{fulldata.userName}}</h2>
+            <p class="mt-1 text-sm text-emerald-100">{{fulldata.userEmail || fulldata.email}}</p>
+            <span class="mt-2 inline-block rounded-full bg-emerald-800 px-3 py-1 text-xs font-semibold text-emerald-100">
+              {{fulldata.userRole}}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-stone-900">Personal Information</h3>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-stone-400">Full Name</p>
+            <p class="mt-1 text-sm font-medium text-stone-800">{{fulldata.userName}}</p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-stone-400">Email</p>
+            <p class="mt-1 break-all text-sm font-medium text-stone-800">{{fulldata.userEmail || fulldata.email}}</p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-stone-400">Role</p>
+            <p class="mt-1 text-sm font-medium text-stone-800">{{fulldata.userRole}}</p>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-stone-200 pt-6">
+          <h3 class="text-lg font-bold text-stone-900">Account Security</h3>
+
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-stone-400">Current Password</label>
+              <input type="password" placeholder="Enter current password"
+                class="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-700">
+            </div>
+
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-stone-400">New Password</label>
+              <input type="password" placeholder="Enter new password"
+                class="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-700">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 bg-stone-50 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-stone-900">Admin Overview</h3>
+        <p class="mt-1 text-sm text-stone-500">Platform management statistics</p>
+
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+          <div class="rounded-xl bg-white p-4 text-center shadow-sm">
+            <p class="text-2xl font-bold text-emerald-900">{{totalUsers()}}</p>
+            <p class="mt-1 text-xs text-stone-500">Total Users</p>
+          </div>
+
+          <div class="rounded-xl bg-white p-4 text-center shadow-sm">
+            <p class="text-2xl font-bold text-emerald-900">{{totalDonations()}}</p>
+            <p class="mt-1 text-xs text-stone-500">Total Donations</p>
+          </div>
+
+          <div class="rounded-xl bg-white p-4 text-center shadow-sm">
+            <p class="text-2xl font-bold text-emerald-900">{{pendingRequests()}}</p>
+            <p class="mt-1 text-xs text-stone-500">Pending Requests</p>
+          </div>
+
+          <div class="rounded-xl bg-white p-4 text-center shadow-sm">
+            <p class="text-2xl font-bold text-emerald-900">{{totalVolunteers()}}</p>
+            <p class="mt-1 text-xs text-stone-500">Total Volunteers</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-stone-200 p-6 sm:flex-row sm:justify-end">
+        <button type="button"
+          class="rounded-lg bg-emerald-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
+          Save Changes
+        </button>
+
+        <button type="button" (click)="logout()"
+          class="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">
+          Logout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

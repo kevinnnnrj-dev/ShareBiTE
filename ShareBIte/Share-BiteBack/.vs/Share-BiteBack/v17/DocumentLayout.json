@@ -1,0 +1,221 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\controllers\\volunteercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\controllers\\volunteercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\interface\\ivolunteer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\interface\\ivolunteer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\service\\volunteerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\service\\volunteerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\service\\authsevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\service\\authsevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\interface\\iauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\interface\\iauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\service\\donorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\service\\donorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\service\\foodseekerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\service\\foodseekerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\model\\allfoodrequestssss.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\model\\allfoodrequestssss.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|c:\\users\\kevin\\downloads\\share-biteback\\share-biteback\\model\\master\\mastermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2B729E7-4572-4E1F-B169-A10C16F0BC2C}|Share-BiteBack\\Share-BiteBack.csproj|solutionrelative:share-biteback\\model\\master\\mastermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "VolunteerController.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Controllers\\VolunteerController.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Controllers\\VolunteerController.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Controllers\\VolunteerController.cs",
+              "RelativeToolTip": "Share-BiteBack\\Controllers\\VolunteerController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAIwEMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:32:50.64Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IVolunteer.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Interface\\IVolunteer.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Interface\\IVolunteer.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Interface\\IVolunteer.cs",
+              "RelativeToolTip": "Share-BiteBack\\Interface\\IVolunteer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:32:41.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AuthSevice.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\AuthSevice.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Service\\AuthSevice.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\AuthSevice.cs",
+              "RelativeToolTip": "Share-BiteBack\\Service\\AuthSevice.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:26:51.159Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Share-BiteBack\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:26:40.406Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IAuth.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Interface\\IAuth.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Interface\\IAuth.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Interface\\IAuth.cs",
+              "RelativeToolTip": "Share-BiteBack\\Interface\\IAuth.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T03:26:37.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DonorService.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\DonorService.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Service\\DonorService.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\DonorService.cs",
+              "RelativeToolTip": "Share-BiteBack\\Service\\DonorService.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T17:09:22.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FoodSeekerService.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\FoodSeekerService.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Service\\FoodSeekerService.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\FoodSeekerService.cs",
+              "RelativeToolTip": "Share-BiteBack\\Service\\FoodSeekerService.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T17:08:51.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VolunteerService.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\VolunteerService.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Service\\VolunteerService.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Service\\VolunteerService.cs",
+              "RelativeToolTip": "Share-BiteBack\\Service\\VolunteerService.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAADwv4EAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T17:07:16.23Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\appsettings.json",
+              "RelativeDocumentMoniker": "Share-BiteBack\\appsettings.json",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\appsettings.json",
+              "RelativeToolTip": "Share-BiteBack\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-08T13:58:57.32Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Program.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Program.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Program.cs",
+              "RelativeToolTip": "Share-BiteBack\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T13:58:54.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Allfoodrequestssss.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Model\\Allfoodrequestssss.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Model\\Allfoodrequestssss.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Model\\Allfoodrequestssss.cs",
+              "RelativeToolTip": "Share-BiteBack\\Model\\Allfoodrequestssss.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBEAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T13:46:53.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MasterModel.cs",
+              "DocumentMoniker": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Model\\Master\\MasterModel.cs",
+              "RelativeDocumentMoniker": "Share-BiteBack\\Model\\Master\\MasterModel.cs",
+              "ToolTip": "C:\\Users\\kevin\\Downloads\\Share-BiteBack\\Share-BiteBack\\Model\\Master\\MasterModel.cs",
+              "RelativeToolTip": "Share-BiteBack\\Model\\Master\\MasterModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T13:46:54.2Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

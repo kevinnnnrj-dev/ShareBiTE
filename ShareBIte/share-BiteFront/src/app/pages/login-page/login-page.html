@@ -1,0 +1,183 @@
+<div class="min-h-screen bg-stone-50 text-emerald-950">
+  <form
+    [formGroup]="userModel"
+    class="flex min-h-[calc(100vh-81px)] items-center justify-center px-5 py-12"
+  >
+    <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
+
+      <div
+        class="hidden bg-[lab(34.0331%_-30.9188_26.133)] p-10 text-white md:flex md:flex-col md:justify-between"
+      >
+        <div class="mt-24">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+            Welcome back
+          </p>
+
+          <h1 class="mt-5 text-5xl font-bold leading-tight">
+            Good food begins with good people.
+          </h1>
+
+          <p class="mt-6 max-w-sm leading-7 text-white/75">
+            Continue helping communities share meals, reduce waste, and
+            make room for everyone at the table.
+          </p>
+        </div>
+
+        <p class="text-sm text-white/60">
+          Food is better when it is shared.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 lg:p-14">
+
+        <div class="mx-auto max-w-md">
+
+          <div class="mb-10 md:hidden">
+            <a href="#home" class="flex items-center gap-3">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-[lab(34.0331%_-30.9188_26.133)] text-sm font-bold text-white"
+              >
+                SB
+              </span>
+
+              <span class="text-xl font-bold">
+                Share-Bite
+              </span>
+            </a>
+          </div>
+
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">
+              Member login
+            </p>
+
+            <h2 class="mt-3 text-4xl font-bold tracking-tight">
+              Welcome back.
+            </h2>
+
+            <p class="mt-3 text-stone-600">
+              Sign in to continue making a difference.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-5">
+
+            <div>
+              <label
+                for="email"
+                class="mb-2 block text-sm font-semibold text-emerald-950"
+              >
+                Email address
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="userEmail"
+                placeholder="you@example.com"
+                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3.5 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+              />
+
+              <div class="text-sm text-red-700">
+                @if (userModel.controls['userEmail'].touched) {
+                  @if (userModel.controls['userEmail'].errors?.['required']) {
+                    <span>This field is required</span>
+                  }
+                  @if (userModel.controls['userEmail'].errors?.['email']) {
+                    <span>Please enter a valid email address</span>
+                  }
+                }
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <label
+                  for="password"
+                  class="block text-sm font-semibold text-emerald-950"
+                >
+                  Password
+                </label>
+
+                <a
+                  href="#forgot-password"
+                  class="text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+                >
+                  Forgot password?
+                </a>
+              </div>
+
+              <input
+                id="password"
+                type="password"
+                formControlName="userPassword"
+                placeholder="Enter your password"
+                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3.5 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+              />
+
+              <div class="text-sm text-red-700">
+                @if (userModel.controls['userPassword'].touched) {
+                  @if (userModel.controls['userPassword'].errors?.['required']) {
+                    <span>This field is required</span>
+                  }
+                  @if (userModel.controls['userPassword'].errors?.['minlength']) {
+                    <span>Password must be at least 6 characters long</span>
+                  }
+                }
+              </div>
+
+              <label class="mt-3 flex items-center gap-3 text-sm text-stone-600">
+                <input
+                  type="checkbox"
+                  class="h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                />
+                Remember me
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="userModel.invalid" (click)="loginUser()"
+              class="w-full rounded-xl bg-[lab(34.0331%_-30.9188_26.133)] px-5 py-3.5 font-semibold text-white transition hover:bg-[lab(34.0331%_-30.9188_26.133)]/90"
+            >
+              Sign in
+            </button>
+
+          </div>
+
+          <div class="my-8 flex items-center gap-4">
+            <div class="h-px flex-1 bg-stone-200"></div>
+
+            <span class="text-xs uppercase tracking-widest text-stone-400">
+              or
+            </span>
+
+            <div class="h-px flex-1 bg-stone-200"></div>
+          </div>
+
+          <button
+            type="button"
+            class="flex w-full items-center justify-center gap-3 rounded-xl border border-stone-300 px-5 py-3.5 text-sm font-semibold text-emerald-950 transition hover:bg-stone-50"
+          >
+            Continue with Google
+          </button>
+
+          <p class="mt-8 text-center text-sm text-stone-600">
+            New to Share-Bite?
+
+            <a
+              routerLink="/register-page"
+              class="font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Create an account
+            </a>
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+  </form>
+
+</div>
