@@ -15,8 +15,20 @@ export class AdminDashBoard {
   imageUrl = 'https://localhost:7192';
   api = environment.API_URL;
   resultdata = signal<boolean>(false);
+  stats = signal<any>(null);
+  analyticsError = false;
   constructor() {
+    this.loadAnalytics();
     this.allpendingFoods();
+  }
+
+  loadAnalytics() {
+    let token = '';
+    try { token = JSON.parse(localStorage.getItem('userData') || '{}').token || ''; } catch {}
+    this.http.get<any>(this.api + 'analytics', { headers: { Authorization: 'Bearer ' + token } }).subscribe({
+      next: res => this.stats.set(res),
+      error: () => this.analyticsError = true
+    });
   }
 
   allpendingFoods() {
