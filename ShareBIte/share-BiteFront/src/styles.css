@@ -122,3 +122,30 @@ app-chat-widget section { animation:sb-enter .22s ease both; }
 @media (prefers-reduced-motion:reduce) {
   :where(.group:has(img),form.rounded-xl.bg-white) { animation:none!important; }
 }
+
+/* Contrast and layout refinements */
+section#about h2, section#about h3, .min-h-screen .text-white h1,
+.min-h-screen .text-white h2 { color:inherit; }
+section#about h2, section#about h3 { color:#fff; }
+section#home > .relative > .absolute { border:1px solid var(--sb-line); }
+section#home > .relative > .overflow-hidden { border:6px solid rgba(255,255,255,.8); }
+section#about article { border-radius:16px; padding:20px 16px; background:rgba(255,255,255,.06); }
+section#contact { padding-top:4rem; padding-bottom:4rem; }
+:where(.min-h-screen) :where(.rounded-2xl.bg-white,.rounded-3xl.bg-white) {
+  border:1px solid var(--sb-line);
+}
+:where(.min-h-screen) :where(.rounded-2xl.bg-stone-50,.rounded-2xl.bg-stone-100) {
+  background:#edf3e9;
+}
+:where(.min-h-screen) :where(.text-stone-400) { color:#647466; }
+:where(.min-h-screen) :where(.text-stone-500) { color:#58685e; }
+:where(form) :where(label) { letter-spacing:.005em; }
+:where(form) :where(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  border-color:#cbd9cd;
+}
+:where(nav) :where(a.bg-emerald-50) { box-shadow:inset 0 -2px #37805a; }
+@media (max-width:767px) {
+  nav:has(.hidden[class*="md:flex"]) > div { flex-wrap:wrap; }
+  nav:has(.hidden[class*="md:flex"]) .hidden[class*="md:flex"] { width:100%; }
+  nav:has(.hidden[class*="md:flex"]) .hidden[class*="md:flex"] a { font-size:.8rem; }
+}
