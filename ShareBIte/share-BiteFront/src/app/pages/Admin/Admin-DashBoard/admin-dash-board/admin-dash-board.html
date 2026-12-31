@@ -2,6 +2,19 @@
 <div class="min-h-screen bg-[#f7f8f4] px-4 py-10 sm:px-6">
   <div class="mx-auto max-w-7xl">
 
+    <section class="mb-8 rounded-2xl bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-xl font-bold text-emerald-800">Food rescue analytics</h2>
+      @if (stats(); as s) {
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
+          <div class="rounded-xl bg-emerald-50 p-3">Donations <strong class="block text-2xl">{{ s.donations }}</strong></div>
+          <div class="rounded-xl bg-emerald-50 p-3">Users <strong class="block text-2xl">{{ s.users }}</strong></div>
+          <div class="rounded-xl bg-emerald-50 p-3">Requests <strong class="block text-2xl">{{ s.requests }}</strong></div>
+          <div class="rounded-xl bg-emerald-50 p-3">Completed <strong class="block text-2xl">{{ s.completed }}</strong></div>
+          <div class="rounded-xl bg-emerald-50 p-3">Pending <strong class="block text-2xl">{{ s.pending }}</strong></div>
+          <div class="rounded-xl bg-emerald-50 p-3">Quantity completed <strong class="block text-2xl">{{ s.quantity }}</strong></div>
+        </div>
+      } @else if (analyticsError) { <p>Unable to load analytics. Sign in as admin.</p> }
+    </section>
     <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
         <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
