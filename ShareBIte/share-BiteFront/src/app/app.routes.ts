@@ -1,4 +1,3 @@
-import { RescuePanel } from './rescue/rescue-panel';
 import { Routes } from '@angular/router';
 
 import { HomePage } from './pages/home-page/home-page';
@@ -51,7 +50,6 @@ export const routes: Routes = [
     path:"Foodseeker",
     component:NavbarFoodseeker,
     children:[
-      {path:'rescue',component:RescuePanel},
       {
         path:"",
         redirectTo:"Home",
@@ -79,7 +77,6 @@ export const routes: Routes = [
     path: "Donor",
     component: NavbarDonor,
     children: [
-      {path:'rescue',component:RescuePanel},
       {
         path:"",
         redirectTo:"donorHome",
@@ -109,7 +106,6 @@ export const routes: Routes = [
     path:"Volunteer",
     component:VolunteerNavbar,
     children:[
-      {path:'rescue',component:RescuePanel},
       {
         path:"",
         redirectTo:"Home",
@@ -140,7 +136,6 @@ export const routes: Routes = [
     path:"Admin",
     component:NavbarAdmin,
     children:[
-      {path:'rescue',component:RescuePanel},
       {
         path:"",
         component:HomePage,

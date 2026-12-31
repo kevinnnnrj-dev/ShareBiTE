@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnDestroy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { environment } from '../../../../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
@@ -10,18 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './foodseeker-findfood.css',
   templateUrl: './foodseeker-findfood.html',
 })
-export class FoodseekerFindfood implements OnDestroy {
-  now = signal(Date.now());
-  private timer = setInterval(() => this.now.set(Date.now()), 1000);
-  ngOnDestroy() { clearInterval(this.timer); }
-  expiryLabel(value: string | null): string {
-    if (!value) return 'No expiry specified';
-    const ms = new Date(value).getTime() - this.now();
-    if (!Number.isFinite(ms)) return 'Expiry unavailable';
-    if (ms <= 0) return 'Expired';
-    const seconds = Math.ceil(ms / 1000);
-    return Math.floor(seconds / 3600) + 'h ' + Math.floor(seconds % 3600 / 60) + 'm ' + seconds % 60 + 's left';
-  }
+export class FoodseekerFindfood {
   apiurl=environment.API_URL;
   http=inject(HttpClient)
   data = signal<any[]>([]);
@@ -43,7 +32,7 @@ console.log('JWT token:',this.token);
     const body={donationId:id,requestedQuantity:this.foodCount[id]};
     this.http.post(this.apiurl+'FoodSeeker/requestfood',body,{headers:{Authorization:`Bearer ${this.token}`}}).subscribe({
       next:res=>{
-        if (!res) { alert('Food request unavailable or expired'); return; }
+        console.log("Req sent",res);
         alert("The requested is Success")
       },
       error:err=>{

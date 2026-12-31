@@ -9,7 +9,6 @@ namespace Share_BiteBack.Model.Master
         {
             
         }
-        public DbSet<ChatMessage> ChatMessages { get; set; }
         public DbSet<UsersModel> Users { get; set; }
         public DbSet<DonorModel> donorDonations { get; set; }
         public DbSet<FoodRequestModel> foodRequests { get; set; }

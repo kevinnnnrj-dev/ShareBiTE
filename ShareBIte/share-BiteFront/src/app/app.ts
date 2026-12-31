@@ -1,9 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { ChatWidget } from './chat/chat-widget';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet, ChatWidget],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -16,7 +16,7 @@ export class LoginPage {
   userModel!: FormGroup;
   constructor(private fb: FormBuilder) {
     this.userModel = this.fb.group({
-      identifier: ['', [Validators.required, Validators.pattern(/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|(?:\+91)?[6-9]\d{9})$/)]],
+      userEmail: ['', [Validators.required, Validators.email]],
       userPassword: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
@@ -24,9 +24,7 @@ export class LoginPage {
   http = inject(HttpClient);
   router = inject(Router);
   loginUser() {
-    this.http.post(this.apiUrl + "Auth/LoginUser", { userEmail: this.userModel.value.identifier.includes('@') ? this.userModel.value.identifier.trim() : null,
-      userPhone: this.userModel.value.identifier.includes('@') ? null : this.userModel.value.identifier.trim(),
-      userPassword: this.userModel.value.userPassword }).subscribe({
+    this.http.post(this.apiUrl + "Auth/LoginUser", this.userModel.value).subscribe({
       next: (res: any) => {
         console.log(res);
         if (res.success) {

@@ -111,7 +111,9 @@
                             class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
                         <div class="text-red-700">
                             @if (userModel.controls['userEmail'].touched) {
-                                
+                                @if (userModel.controls['userEmail'].errors?.['required']) {
+                                    <p class="text-sm">Email is required.</p>
+                                }
                                 @if (userModel.controls['userEmail'].errors?.['email']) {
                                     <p class="text-sm">Please enter a valid email address.</p>
                                 }
@@ -119,17 +121,6 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="phone" class="mb-1.5 block text-sm font-semibold text-emerald-950">Mobile number</label>
-                        <input id="phone" type="tel" formControlName="userPhone" placeholder="10-digit Indian mobile number"
-                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none focus:border-emerald-700" />
-                        @if (userModel.controls['userPhone'].touched && userModel.controls['userPhone'].invalid) {
-                            <p class="text-sm text-red-700">Enter a valid 10-digit Indian mobile number.</p>
-                        }
-                        @if (userModel.hasError('contactRequired')) {
-                            <p class="mt-1 text-sm text-stone-600">Provide an email or mobile number (or both).</p>
-                        }
-                    </div>
                     <div>
 
                         <label for="password" class="mb-1.5 block text-sm font-semibold text-emerald-950">
