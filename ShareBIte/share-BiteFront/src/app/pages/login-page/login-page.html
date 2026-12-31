@@ -64,27 +64,27 @@
 
             <div>
               <label
-                for="email"
+                for="identifier"
                 class="mb-2 block text-sm font-semibold text-emerald-950"
               >
-                Email address
+                Email or mobile number
               </label>
 
               <input
-                id="email"
-                type="email"
-                formControlName="userEmail"
-                placeholder="you@example.com"
+                id="identifier"
+                type="text"
+                formControlName="identifier"
+                placeholder="Email or 10-digit mobile number"
                 class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3.5 text-sm outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
               />
 
               <div class="text-sm text-red-700">
-                @if (userModel.controls['userEmail'].touched) {
-                  @if (userModel.controls['userEmail'].errors?.['required']) {
+                @if (userModel.controls['identifier'].touched) {
+                  @if (userModel.controls['identifier'].errors?.['required']) {
                     <span>This field is required</span>
                   }
-                  @if (userModel.controls['userEmail'].errors?.['email']) {
-                    <span>Please enter a valid email address</span>
+                  @if (userModel.controls['identifier'].errors?.['pattern']) {
+                    <span>Enter a valid email or mobile number</span>
                   }
                 }
               </div>
