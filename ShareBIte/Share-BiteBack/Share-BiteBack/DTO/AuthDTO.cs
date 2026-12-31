@@ -28,7 +28,8 @@
         }
         public class LoginRes
         {
-            public string userEmail { get; set; }
+            public string? userEmail { get; set; }
+            public string? userPhone { get; set; }
 
             public string userPassword { get; set; }
         }
