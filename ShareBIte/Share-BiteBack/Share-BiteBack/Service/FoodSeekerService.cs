@@ -16,10 +16,13 @@ namespace Share_BiteBack.Service
 
         public async Task<List<DonorModel>> GetAllFoodDonations()
         {
-            return await masterModel.donorDonations.ToListAsync();
+            var now = DateTime.Now;
+            return await masterModel.donorDonations.Where(x => x.foodExpiryDate == null || x.foodExpiryDate > now).ToListAsync();
         }
         public async Task<bool> RequestFoodAsync(FoodRequestModel req)
         {
+            var donation = await masterModel.donorDonations.FirstOrDefaultAsync(x => x.donationId == req.donationId);
+            if (donation == null || (donation.foodExpiryDate.HasValue && donation.foodExpiryDate.Value <= DateTime.Now) || req.requestedQuantity <= 0 || req.requestedQuantity > donation.foodQuantity) return false;
             await masterModel.foodRequests.AddAsync(req);
             int result = await masterModel.SaveChangesAsync();
             return result > 0 ? true : false ;
