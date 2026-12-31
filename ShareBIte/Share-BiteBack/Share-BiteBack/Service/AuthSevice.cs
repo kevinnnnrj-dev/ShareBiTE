@@ -28,13 +28,30 @@ namespace Share_BiteBack.Service
             _configuration = configuration;
         }
 
+        private static string? NormalizePhone(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return null;
+            var phone = value.Trim().Replace(" ", "").Replace("-", "");
+            return phone.StartsWith("+91") ? phone.Substring(3) : phone;
+        }
+
         public async Task<AuthRes> CreateUser(UsersModelDto useobj)
         {
+            var email = string.IsNullOrWhiteSpace(useobj.userEmail) ? null : useobj.userEmail.Trim().ToLowerInvariant();
+            var phone = NormalizePhone(useobj.userPhone);
+            if ((email == null && phone == null) ||
+                (email != null && !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email)) ||
+                (phone != null && !System.Text.RegularExpressions.Regex.IsMatch(phone, @"^[6-9]\d{9}$")) ||
+                string.IsNullOrWhiteSpace(useobj.userPassword) || useobj.userPassword.Length < 6)
+                return new AuthRes { success = false, message = "Enter a valid email or 10-digit Indian mobile number and password" };
+            if (await _dbcontext.Users.AnyAsync(x => (email != null && x.userEmail == email) || (phone != null && x.userPhone == phone)))
+                return new AuthRes { success = false, message = "Email or mobile number already registered" };
             string hashPassword = BCrypt.Net.BCrypt.HashPassword(useobj.userPassword);
             var user = new UsersModel
             {
                 userName = useobj.userName,
-                userEmail = useobj.userEmail,
+                userEmail = email,
+                userPhone = phone,
                 userPassword = hashPassword,
                 userRole = useobj.userRole
             };
@@ -61,13 +78,19 @@ namespace Share_BiteBack.Service
         public async Task<AuthRes> LoginUserAsync(LoginRes logres)
         {
             //var user =await _connection.QueryFirstOrDefaultAsync<UsersModel>("SELECT * FROM Users WHERE userEmail=@userEmail",new {userEmail=logres.userEmail });
-            var user=await _dbcontext.Users.FirstOrDefaultAsync(x=>x.userEmail == logres.userEmail);
+            var identifier = (logres.userEmail ?? "").Trim();
+            var phone = NormalizePhone(logres.userPhone);
+            var email = identifier.ToLowerInvariant();
+            if (phone == null && email.Length == 0)
+                return new AuthRes { success = false, message = "Enter email or mobile number" };
+            var user = await _dbcontext.Users.FirstOrDefaultAsync(x =>
+                (phone != null && x.userPhone == phone) || (email != "" && x.userEmail == email));
             if(user == null)
             {
                 return new AuthRes
                 {
                     success = false,
-                    message = "Invalid email or password"
+                    message = "Invalid email/mobile or password"
                 };
             }
 
@@ -78,7 +101,7 @@ namespace Share_BiteBack.Service
                 return new AuthRes
                 {
                     success = false,
-                    message = "Invalid email or password"
+                    message = "Invalid email/mobile or password"
                 };
             }
             var claims = new[]
@@ -115,6 +138,7 @@ namespace Share_BiteBack.Service
                     userId = user.userId,
                     userName = user.userName,
                     userEmail=user.userEmail,
+                    userPhone=user.userPhone,
                     userRole=user.userRole,
                     token = jwt
                 }
