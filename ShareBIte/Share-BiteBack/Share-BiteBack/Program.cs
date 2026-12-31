@@ -16,6 +16,7 @@ builder.Services.AddScoped<IDonor,DonorService>();
 builder.Services.AddScoped<IFoodseeker,FoodSeekerService>();
 builder.Services.AddScoped<IVolunteer, VolunteerService>();
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -23,10 +24,20 @@ builder.Services.AddScoped<IDbConnection>(x=>new SqlConnection(builder.Configura
 builder.Services.AddDbContext<MasterModel>(x=>x.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
-builder.Services.AddCors(x=>x.AddPolicy("app",policy=>policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+builder.Services.AddCors(x=>x.AddPolicy("app",policy=>policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options=>
 {
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var token = context.Request.Query["access_token"];
+            if (!string.IsNullOrEmpty(token) && context.HttpContext.Request.Path.StartsWithSegments("/hubs/chat"))
+                context.Token = token;
+            return Task.CompletedTask;
+        }
+    };
     options.TokenValidationParameters=new TokenValidationParameters
     {
         ValidateIssuer=true,
@@ -54,5 +65,6 @@ app.UseCors("app");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<Share_BiteBack.Hubs.ChatHub>("/hubs/chat");
 
 app.Run();
