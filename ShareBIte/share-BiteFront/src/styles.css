@@ -88,3 +88,37 @@ app-chat-widget section { animation:sb-enter .22s ease both; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
 }
+
+/* Page surfaces and interactive details */
+:where(.min-h-screen.bg-stone-50) {
+  background:radial-gradient(ellipse at 90% 0%,#e3efda 0,transparent 34%),#f6f8f2;
+}
+:where(.min-h-screen) :where(h1,h2) { color:var(--sb-ink); }
+:where(.min-h-screen) :where(.bg-emerald-700,.bg-emerald-900) :where(h1,h2) { color:white; }
+:where(form.rounded-xl.bg-white,form.rounded-2xl.bg-white) {
+  border:1px solid var(--sb-line); border-radius:24px; padding:clamp(20px,4vw,36px);
+  box-shadow:var(--sb-shadow);
+}
+:where(article,div).group:has(img) { transition:transform .3s ease,box-shadow .3s ease; }
+:where(article,div).group:has(img):hover { transform:translateY(-4px); box-shadow:0 18px 38px rgba(22,65,44,.14); }
+:where(nav) a { border-radius:12px; }
+:where(nav) a.bg-emerald-50 { background:#e2efda; color:var(--sb-ink); }
+:where(nav) a:hover { background:#eaf2e4; }
+:where(.bg-white) :where(input,select,textarea):focus { border-color:#35865d; }
+:where(.min-h-screen) :where(button.bg-emerald-700,button.bg-emerald-900) {
+  box-shadow:0 5px 12px rgba(23,107,80,.16);
+}
+:where(.min-h-screen) :where(button.bg-emerald-700,button.bg-emerald-900):hover {
+  background:#14543e; transform:translateY(-2px);
+}
+:where(.min-h-screen) :where(.rounded-2xl.bg-emerald-700) {
+  background:linear-gradient(130deg,#175e46,#32805a); box-shadow:var(--sb-shadow);
+}
+@supports (animation-timeline:view()) {
+  :where(.group:has(img),form.rounded-xl.bg-white) {
+    animation:sb-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 22%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(.group:has(img),form.rounded-xl.bg-white) { animation:none!important; }
+}
