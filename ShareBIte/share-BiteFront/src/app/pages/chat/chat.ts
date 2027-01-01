@@ -24,5 +24,6 @@ export class ChatPage implements OnInit,OnDestroy {
   }
   openChat(user:any){this.selected=user;user.unread=0;this.messages=[];this.loadError='';this.loading=true;const request=++this.requestId;this.http.get<any[]>(this.api+'Chat/messages/'+user.userId,{headers:this.headers}).pipe(timeout({first:12000})).subscribe({next:r=>{if(request===this.requestId){this.messages=r;this.loading=false;}},error:()=>{if(request===this.requestId){this.loading=false;this.loadError='Messages could not be loaded. Check that the backend is running and the ChatMessages table exists.';}}});}
   send(){const text=this.draft.trim();if(!text||!this.selected||!this.hub||!this.connected)return;const id=crypto.randomUUID();this.draft='';this.messages=[...this.messages,{messageId:'temp-'+id,clientMessageId:id,senderId:this.me.userId,receiverId:this.selected.userId,message:text,sentAt:new Date(),pending:true}];this.hub.invoke('SendMessage',this.selected.userId,text,id).catch(()=>{this.messages=this.messages.filter(m=>m.clientMessageId!==id);this.draft=text;});}
+  isMine(senderId:any){return Number(senderId)===Number(this.me.userId);}
   trackMessage(_:number,m:any){return m.messageId;}
 }
