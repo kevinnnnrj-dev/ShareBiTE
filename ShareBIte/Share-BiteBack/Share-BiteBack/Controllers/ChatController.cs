@@ -33,13 +33,12 @@ public class ChatController(MasterModel db) : ControllerBase
     public async Task<IActionResult> Messages(int otherUserId)
     {
         var me = CurrentUserId;
-        var sent = db.ChatMessages.AsNoTracking().Where(x => x.senderId == me && x.receiverId == otherUserId)
-            .OrderByDescending(x => x.sentAt).Take(50)
-            .Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt });
-        var received = db.ChatMessages.AsNoTracking().Where(x => x.senderId == otherUserId && x.receiverId == me)
-            .OrderByDescending(x => x.sentAt).Take(50)
-            .Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt });
-        var rows = await sent.Concat(received).OrderByDescending(x => x.sentAt).Take(50).ToListAsync();
-        return Ok(rows.OrderBy(x => x.sentAt));
+        var rows = await db.ChatMessages.AsNoTracking()
+            .Where(x => (x.senderId == me && x.receiverId == otherUserId) || (x.senderId == otherUserId && x.receiverId == me))
+            .OrderByDescending(x => x.sentAt).ThenByDescending(x => x.messageId)
+            .Take(50)
+            .Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt })
+            .ToListAsync();
+        return Ok(rows.OrderBy(x => x.sentAt).ThenBy(x => x.messageId));
     }
 }
