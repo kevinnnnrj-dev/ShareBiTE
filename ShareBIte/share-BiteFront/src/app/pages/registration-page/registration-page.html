@@ -120,15 +120,13 @@
                     </div>
 
                     <div>
-                        <label for="phone" class="mb-1.5 block text-sm font-semibold text-emerald-950">Mobile number (optional)</label>
+                        <label for="phone" class="mb-1.5 block text-sm font-semibold text-emerald-950">Mobile number (required)</label>
                         <input id="phone" type="tel" formControlName="userPhone" placeholder="10-digit Indian mobile number"
                             class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm outline-none"/>
                         @if (userModel.controls['userPhone'].touched && userModel.controls['userPhone'].invalid) {
                             <p class="text-sm text-red-700">Enter a valid mobile number.</p>
                         }
-                        @if (userModel.hasError('contactRequired')) {
-                            <p class="text-sm text-stone-600">Provide an email or mobile number.</p>
-                        }
+                        @if (userModel.controls['userPhone'].touched && userModel.controls['userPhone'].errors?.['required']) { <p class="text-sm text-red-700">Mobile number is required.</p> }
                     </div>
 
                     <div>
