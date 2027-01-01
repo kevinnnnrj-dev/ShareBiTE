@@ -11,10 +11,20 @@ public class ChatController(MasterModel db) : ControllerBase
 {
     int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet("users")]
-    public async Task<IActionResult> Users()
+    public async Task<IActionResult> Users([FromQuery] string? search)
     {
         var me = CurrentUserId;
-        return Ok(await db.Users.AsNoTracking().Where(x => x.userId != me).Select(x => new { x.userId, x.userName, x.userRole, lastMessage = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).OrderByDescending(m => m.sentAt).Select(m => m.message).FirstOrDefault(), lastMessageAt = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).Max(m => (DateTime?)m.sentAt) }).OrderByDescending(x => x.lastMessageAt).ThenBy(x => x.userName).ToListAsync());
+        var query = db.Users.AsNoTracking().Where(x => x.userId != me);
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(x => x.userName.Contains(term) || x.userRole.Contains(term));
+        }
+        return Ok(await query.Select(x => new {
+            x.userId, x.userName, x.userRole,
+            lastMessage = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).OrderByDescending(m => m.sentAt).Select(m => m.message).FirstOrDefault(),
+            lastMessageAt = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).Max(m => (DateTime?)m.sentAt)
+        }).OrderByDescending(x => x.lastMessageAt).ThenBy(x => x.userName).ToListAsync());
     }
     [HttpGet("messages/{otherUserId:int}")]
     public async Task<IActionResult> Messages(int otherUserId)
