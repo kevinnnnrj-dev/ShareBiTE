@@ -14,7 +14,7 @@ public class ChatController(MasterModel db) : ControllerBase
     public async Task<IActionResult> Users()
     {
         var me = CurrentUserId;
-        return Ok(await db.Users.AsNoTracking().Where(x => x.userId != me).Select(x => new { x.userId, x.userName, x.userRole }).ToListAsync());
+        return Ok(await db.Users.AsNoTracking().Where(x => x.userId != me).Select(x => new { x.userId, x.userName, x.userRole, lastMessage = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).OrderByDescending(m => m.sentAt).Select(m => m.message).FirstOrDefault(), lastMessageAt = db.ChatMessages.Where(m => (m.senderId == x.userId && m.receiverId == me) || (m.senderId == me && m.receiverId == x.userId)).Max(m => (DateTime?)m.sentAt) }).OrderByDescending(x => x.lastMessageAt).ThenBy(x => x.userName).ToListAsync());
     }
     [HttpGet("messages/{otherUserId:int}")]
     public async Task<IActionResult> Messages(int otherUserId)
