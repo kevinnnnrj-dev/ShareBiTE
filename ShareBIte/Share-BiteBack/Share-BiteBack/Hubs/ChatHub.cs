@@ -18,6 +18,8 @@ public class ChatHub(MasterModel db) : Hub
         connections.TryAdd(Context.ConnectionId, 0);
         await Clients.Caller.SendAsync("OnlineUsers", Connections.Keys.ToArray());
         if (first) await Clients.Others.SendAsync("UserOnline", id);
+        if (Context.User?.IsInRole("Admin") == true) await Groups.AddToGroupAsync(Context.ConnectionId, "ShareBiteAdmins");
+        else await Groups.AddToGroupAsync(Context.ConnectionId, $"SupportUser_{id}");
         await base.OnConnectedAsync();
     }
     public override async Task OnDisconnectedAsync(Exception? exception)
@@ -31,6 +33,21 @@ public class ChatHub(MasterModel db) : Hub
         }
         await base.OnDisconnectedAsync(exception);
     }
+    public async Task SendSupportMessage(int reportOwnerId, string message, string clientMessageId)
+    {
+        var senderId = int.Parse(Context.User!.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var isAdmin = Context.User.IsInRole("Admin");
+        if (!isAdmin) reportOwnerId = senderId;
+        message = (message ?? "").Trim();
+        if (message.Length == 0 || message.Length > 2000 || !await db.Users.AnyAsync(u => u.userId == reportOwnerId)) return;
+        var saved = new SupportMessage { reportOwnerId = reportOwnerId, senderId = senderId, message = message, sentAt = DateTime.UtcNow };
+        db.SupportMessages.Add(saved);
+        await db.SaveChangesAsync();
+        var payload = new { saved.supportMessageId, saved.reportOwnerId, saved.senderId, saved.message, saved.sentAt, clientMessageId };
+        await Clients.Group("ShareBiteAdmins").SendAsync("ReceiveSupportMessage", payload);
+        await Clients.Group($"SupportUser_{reportOwnerId}").SendAsync("ReceiveSupportMessage", payload);
+    }
+
     public async Task SendMessage(int receiverId, string message, string clientMessageId)
     {
         var senderId = int.Parse(Context.User!.FindFirstValue(ClaimTypes.NameIdentifier)!);
