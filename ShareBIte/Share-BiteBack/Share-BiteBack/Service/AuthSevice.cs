@@ -39,11 +39,11 @@ namespace Share_BiteBack.Service
         {
             var email = string.IsNullOrWhiteSpace(useobj.userEmail) ? null : useobj.userEmail.Trim().ToLowerInvariant();
             var phone = NormalizePhone(useobj.userPhone);
-            if ((email == null && phone == null) ||
+            if (phone == null ||
                 (email != null && !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email)) ||
                 (phone != null && !System.Text.RegularExpressions.Regex.IsMatch(phone, @"^[6-9]\d{9}$")) ||
                 string.IsNullOrWhiteSpace(useobj.userPassword) || useobj.userPassword.Length < 6)
-                return new AuthRes { success = false, message = "Enter a valid email or 10-digit Indian mobile number and password" };
+                return new AuthRes { success = false, message = "Enter a valid mobile number and password; email is optional" };
             if (await _dbcontext.Users.AnyAsync(x => (email != null && x.userEmail == email) || (phone != null && x.userPhone == phone)))
                 return new AuthRes { success = false, message = "Email or mobile number already registered" };
             string hashPassword = BCrypt.Net.BCrypt.HashPassword(useobj.userPassword);
