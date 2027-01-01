@@ -17,7 +17,7 @@ public class ChatHub(MasterModel db) : Hub
         var saved = new ChatMessage { senderId = senderId, receiverId = receiverId, message = message, sentAt = DateTime.UtcNow };
         db.ChatMessages.Add(saved);
         await db.SaveChangesAsync();
-        await Clients.Users(senderId.ToString(), receiverId.ToString()).SendAsync("ReceiveMessage", new {
+        await Clients.Users(new[] { senderId.ToString(), receiverId.ToString() }).SendAsync("ReceiveMessage", new {
             saved.messageId, saved.senderId, saved.receiverId, saved.message, saved.sentAt
         });
     }
