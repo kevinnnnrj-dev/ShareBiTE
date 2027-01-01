@@ -34,3 +34,16 @@ app-login-page form>div,app-registration-page form>div{background:#fffdf7!import
 app-login-page form>div>div:first-child,app-registration-page form>div>div:first-child{background:var(--ink)!important}
 app-login-page button[type=submit],app-registration-page button[type=submit]{background:var(--ink)!important;border-radius:40px!important}
 @media(max-width:600px){app-navbar-auth nav.sb-nav{flex-wrap:wrap;gap:12px}.sb-nav-links{gap:12px;flex-wrap:wrap}.sb-nav-links .sb-primary{padding:9px 14px!important}.sb-art-label{left:10px;right:10px;bottom:10px}}
+
+/* Motion system */
+@keyframes sb-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sb-image{from{opacity:0;transform:scale(1.08);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:scale(1);clip-path:inset(0)}}
+@keyframes sb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sb-pulse{0%,100%{box-shadow:0 0 0 0 #658d4433}50%{box-shadow:0 0 0 7px #658d4400}}
+.sb-hero-copy>*{animation:sb-reveal .8s both}.sb-hero-copy>*:nth-child(2){animation-delay:.12s}.sb-hero-copy>*:nth-child(3){animation-delay:.24s}.sb-hero-copy>*:nth-child(4){animation-delay:.36s}.sb-hero-copy>*:nth-child(5){animation-delay:.48s}
+.sb-hero-art{animation:sb-image 1.1s cubic-bezier(.2,.7,.2,1) both}.sb-hero-art img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.sb-hero-art:hover img{transform:scale(1.05)}.sb-art-label{animation:sb-float 4s ease-in-out 1.2s infinite}.sb-dot{animation:sb-pulse 2.5s infinite}
+.sb-primary,.sb-secondary,.sb-nav-links a{transition:transform .25s,background .25s,color .25s}.sb-primary:hover,.sb-secondary:hover{transform:translateY(-3px)}.sb-primary:active,.sb-secondary:active{transform:scale(.97)}
+.sb-steps article{transition:transform .3s,border-color .3s}.sb-steps article:hover{transform:translateY(-6px);border-color:var(--lime)}
+app-navbar-donor+main,app-navbar-foodseeker+main,app-navbar-admin+main,app-volunteer-navbar+main,app-login-page form>div,app-registration-page form>div{animation:sb-reveal .55s ease both}
+main article,main button,main input,main select,main textarea{transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
+@media(prefers-reduced-motion:reduce){.sb-hero-copy>*,.sb-hero-art,.sb-art-label,.sb-dot,app-navbar-donor+main,app-navbar-foodseeker+main,app-navbar-admin+main,app-volunteer-navbar+main,app-login-page form>div,app-registration-page form>div{animation:none!important}.sb-primary:hover,.sb-secondary:hover,.sb-steps article:hover,.sb-hero-art:hover img{transform:none!important}}
