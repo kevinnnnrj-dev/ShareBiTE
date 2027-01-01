@@ -11,7 +11,7 @@ export class ChatPage implements OnInit,OnDestroy {
   me=JSON.parse(localStorage.getItem('userData')||'{}'); users:any[]=[]; filtered:any[]=[]; messages:any[]=[]; selected:any=null; onlineIds=new Set<string>(); draft=''; search=''; connected=false; loading=false; loadError='';
   ngOnInit(){this.loadUsers();this.connect();}
   ngOnDestroy(){clearTimeout(this.searchTimer);this.hub?.stop();}
-  loadUsers(search=''){const params=search?new HttpParams().set('search',search):new HttpParams();this.http.get<any[]>(this.api+'Chat/users',{headers:this.headers,params}).subscribe({next:r=>{this.users=r;this.filtered=r;},error:()=>this.loadError='Unable to find people. Check your connection and sign in again.'});}
+  loadUsers(search=''){const params=search?new HttpParams().set('search',search):new HttpParams();this.http.get<any[]>(this.api+'Chat/users',{headers:this.headers,params}).subscribe({next:r=>{this.loadError='';this.users=r;this.filtered=r;},error:()=>{this.users=[];this.filtered=[];this.loadError='Unable to load members. Check that the backend is running and you are signed in.';}});}
   filterUsers(){clearTimeout(this.searchTimer);this.searchTimer=setTimeout(()=>this.loadUsers(this.search.trim()),250);}
   connect(){
     const root=this.api.replace(/\/api\/?$/,'');
