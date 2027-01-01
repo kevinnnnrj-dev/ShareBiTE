@@ -11,9 +11,17 @@ public class ChatController(MasterModel db) : ControllerBase
 {
     int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet("users")]
-    public async Task<IActionResult> Users() => Ok(await db.Users.AsNoTracking().Where(x => x.userId != CurrentUserId).Select(x => new { x.userId, x.userName, x.userRole }).ToListAsync());
+    public async Task<IActionResult> Users()
+    {
+        var me = CurrentUserId;
+        return Ok(await db.Users.AsNoTracking().Where(x => x.userId != me).Select(x => new { x.userId, x.userName, x.userRole }).ToListAsync());
+    }
     [HttpGet("messages/{otherUserId:int}")]
-    public async Task<IActionResult> Messages(int otherUserId) => Ok(await db.ChatMessages.AsNoTracking()
-        .Where(x => (x.senderId == CurrentUserId && x.receiverId == otherUserId) || (x.senderId == otherUserId && x.receiverId == CurrentUserId))
-        .OrderBy(x => x.sentAt).Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt }).ToListAsync());
+    public async Task<IActionResult> Messages(int otherUserId)
+    {
+        var me = CurrentUserId;
+        return Ok(await db.ChatMessages.AsNoTracking()
+            .Where(x => (x.senderId == me && x.receiverId == otherUserId) || (x.senderId == otherUserId && x.receiverId == me))
+            .OrderBy(x => x.sentAt).Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt }).ToListAsync());
+    }
 }
