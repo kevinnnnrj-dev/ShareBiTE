@@ -19,12 +19,11 @@ export class RegistrationPage {
     this.userModel = this.ff.group({
       userName:['',[Validators.required]],
       userEmail:['',[Validators.email]],
-      userPhone:['',[Validators.pattern(/^(?:\+91)?[6-9]\d{9}$/)]],
+      userPhone:['',[Validators.required,Validators.pattern(/^(?:\+91)?[6-9]\d{9}$/)]],
       userPassword:['',[Validators.required,Validators.minLength(6)]],
       userRole:['',[Validators.required]],
       userTerms:['',[Validators.requiredTrue]]
-    }, { validators: (group: AbstractControl): ValidationErrors | null =>
-      group.value.userEmail?.trim() || group.value.userPhone?.trim() ? null : { contactRequired: true } });
+    });
   }
   http=inject(HttpClient);
   apiUrl=environment.API_URL;
