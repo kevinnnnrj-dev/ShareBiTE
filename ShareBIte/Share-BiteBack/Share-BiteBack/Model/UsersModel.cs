@@ -7,8 +7,7 @@ namespace Share_BiteBack.Model
         [Key]
         public int userId {  get; set; }
         public string userName { get; set; }=String.Empty;
-        public string? userEmail { get; set; }
-        public string? userPhone { get; set; }
+        public string userEmail { get; set; } = String.Empty;
         public string userPassword { get; set; } = String.Empty;
         public string userRole { get; set; } = String.Empty;
     }

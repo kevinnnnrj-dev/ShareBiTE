@@ -5,8 +5,7 @@
         public class UsersModelDto
         {
             public string userName { get; set; } = String.Empty;
-            public string? userEmail { get; set; }
-            public string? userPhone { get; set; }
+            public string userEmail { get; set; } = String.Empty;
             public string userPassword { get; set; } = String.Empty;
             public string userRole { get; set; } = String.Empty;
         }
@@ -16,8 +15,7 @@
             public string userName { get; set; } = String.Empty;
             public string userRole { get; set; } = String.Empty;
 
-            public string? userEmail { get; set; }
-            public string? userPhone { get; set; }
+            public string userEmail { get; set; }
             public string token { get; set; } = String.Empty;
         }
         public class AuthRes
@@ -28,8 +26,7 @@
         }
         public class LoginRes
         {
-            public string? userEmail { get; set; }
-            public string? userPhone { get; set; }
+            public string userEmail { get; set; }
 
             public string userPassword { get; set; }
         }
