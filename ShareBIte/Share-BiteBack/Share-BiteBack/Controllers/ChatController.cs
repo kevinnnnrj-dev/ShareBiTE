@@ -1,0 +1,19 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Share_BiteBack.Model.Master;
+namespace Share_BiteBack.Controllers;
+[Authorize]
+[ApiController]
+[Route("api/[controller]")]
+public class ChatController(MasterModel db) : ControllerBase
+{
+    int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    [HttpGet("users")]
+    public async Task<IActionResult> Users() => Ok(await db.Users.AsNoTracking().Where(x => x.userId != CurrentUserId).Select(x => new { x.userId, x.userName, x.userRole }).ToListAsync());
+    [HttpGet("messages/{otherUserId:int}")]
+    public async Task<IActionResult> Messages(int otherUserId) => Ok(await db.ChatMessages.AsNoTracking()
+        .Where(x => (x.senderId == CurrentUserId && x.receiverId == otherUserId) || (x.senderId == otherUserId && x.receiverId == CurrentUserId))
+        .OrderBy(x => x.sentAt).Select(x => new { x.messageId, x.senderId, x.receiverId, x.message, x.sentAt }).ToListAsync());
+}
