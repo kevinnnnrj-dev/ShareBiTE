@@ -9,5 +9,10 @@ BEGIN
         CONSTRAINT FK_ChatMessages_Sender FOREIGN KEY (senderId) REFERENCES dbo.Users(userId),
         CONSTRAINT FK_ChatMessages_Receiver FOREIGN KEY (receiverId) REFERENCES dbo.Users(userId)
     );
-    CREATE INDEX IX_ChatMessages_Conversation ON dbo.ChatMessages(senderId, receiverId, sentAt);
 END;
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_ChatMessages_Conversation' AND object_id = OBJECT_ID(N'dbo.ChatMessages'))
+    CREATE INDEX IX_ChatMessages_Conversation ON dbo.ChatMessages(senderId, receiverId, sentAt DESC);
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_ChatMessages_Conversation_Reverse' AND object_id = OBJECT_ID(N'dbo.ChatMessages'))
+    CREATE INDEX IX_ChatMessages_Conversation_Reverse ON dbo.ChatMessages(receiverId, senderId, sentAt DESC);
