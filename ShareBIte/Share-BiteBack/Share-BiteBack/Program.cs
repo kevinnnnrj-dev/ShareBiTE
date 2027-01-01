@@ -1,5 +1,7 @@
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.SignalR;
+using Share_BiteBack.Hubs;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -16,6 +18,7 @@ builder.Services.AddScoped<IDonor,DonorService>();
 builder.Services.AddScoped<IFoodseeker,FoodSeekerService>();
 builder.Services.AddScoped<IVolunteer, VolunteerService>();
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -23,12 +26,13 @@ builder.Services.AddScoped<IDbConnection>(x=>new SqlConnection(builder.Configura
 builder.Services.AddDbContext<MasterModel>(x=>x.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
-builder.Services.AddCors(x=>x.AddPolicy("app",policy=>policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+builder.Services.AddCors(x=>x.AddPolicy("app",policy=>policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options=>
 {
     options.TokenValidationParameters=new TokenValidationParameters
     {
+        NameClaimType=System.Security.Claims.ClaimTypes.NameIdentifier,
         ValidateIssuer=true,
         ValidateAudience=true,
         ValidateLifetime=true,
@@ -54,5 +58,6 @@ app.UseCors("app");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<ChatHub>("/chatHub");
 
 app.Run();
