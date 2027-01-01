@@ -21,6 +21,7 @@ import { VolunteerProfile } from './pages/Volunteer/Volunteer-profile/volunteer-
 import { NavbarAdmin } from './shared/navbar-admin/navbar-admin/navbar-admin';
 import { AdminDashBoard } from './pages/Admin/Admin-DashBoard/admin-dash-board/admin-dash-board';
 import { AdminProfile } from './pages/Admin/Admin-Profile/admin-profile/admin-profile';
+import { ChatPage } from './pages/chat/chat';
 
 export const routes: Routes = [
   {
@@ -70,7 +71,8 @@ export const routes: Routes = [
       {
         path:"foodSeekerProfile",
         component:FoodseekerProfile
-      }
+      },
+      { path:"chat", component:ChatPage }
     ]
   },
   {
@@ -100,7 +102,8 @@ export const routes: Routes = [
       },{
         path:"donorProfile",
         component:DonorProfile
-      }
+      },
+      { path:"chat", component:ChatPage }
     ]
   },{
     path:"Volunteer",
@@ -130,7 +133,8 @@ export const routes: Routes = [
       {
         path:"volunteerProfile",
         component:VolunteerProfile
-      }
+      },
+      { path:"chat", component:ChatPage }
     ]
   },{
     path:"Admin",
@@ -152,7 +156,8 @@ export const routes: Routes = [
       {
         path:"Profile",
         component:AdminProfile
-      }
+      },
+      { path:"chat", component:ChatPage }
   ]
   }
 
