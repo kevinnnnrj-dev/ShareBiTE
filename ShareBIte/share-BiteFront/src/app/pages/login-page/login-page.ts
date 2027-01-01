@@ -23,14 +23,16 @@ export class LoginPage {
   apiUrl = environment.API_URL;
   http = inject(HttpClient);
   router = inject(Router);
+  loading=false;
   loginUser() {
+    if(this.userModel.invalid||this.loading)return;
+    this.loading=true;
     this.http.post(this.apiUrl + "Auth/LoginUser", { userEmail: this.userModel.value.identifier.includes('@') ? this.userModel.value.identifier.trim() : null,
       userPhone: this.userModel.value.identifier.includes('@') ? null : this.userModel.value.identifier.trim(),
       userPassword: this.userModel.value.userPassword }).subscribe({
       next: (res: any) => {
         if (!res.success) alert(res.message);
         if (res.success) {
-          alert(res.message);
           localStorage.setItem('userData', JSON.stringify(res.data));
           if (res.data.userRole === 'Food Seeker')
             this.router.navigate(['/Foodseeker']);
@@ -43,7 +45,8 @@ export class LoginPage {
         }
       },
       error: (err: any) => {
-        alert(err.error.message);
+        this.loading=false;
+        alert(err.error?.message||'Login failed. Please try again.');
       }
     })
   }
