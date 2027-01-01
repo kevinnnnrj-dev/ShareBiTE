@@ -12,7 +12,7 @@ export class ChatPage implements OnInit,OnDestroy {
   private hub?:HubConnection;
   private headers=new HttpHeaders({Authorization:`Bearer ${this.token}`});
   me=JSON.parse(localStorage.getItem('userData')||'{}');
-  users:any[]=[]; filtered:any[]=[]; messages:any[]=[]; selected:any=null;
+  users:any[]=[]; filtered:any[]=[]; messages:any[]=[]; selected:any=null; onlineIds=new Set<string>();
   draft=''; search=''; connected=false; loading=false;
   ngOnInit(){this.loadUsers();this.connect();}
   ngOnDestroy(){this.hub?.stop();}
@@ -20,12 +20,15 @@ export class ChatPage implements OnInit,OnDestroy {
   connect(){
     const root=this.api.replace(/\/api\/?$/,'');
     this.hub=new HubConnectionBuilder().withUrl(root+'/chatHub',{accessTokenFactory:()=>this.token}).withAutomaticReconnect().build();
-    this.hub.on('ReceiveMessage',(m:any)=>{const otherId=Number(m.senderId)===Number(this.me.userId)?Number(m.receiverId):Number(m.senderId);const contact=this.users.find(u=>Number(u.userId)===otherId);if(contact){contact.lastMessage=m.message;contact.lastMessageAt=m.sentAt;contact.unread=Number(m.senderId)===Number(this.me.userId)||Number(this.selected?.userId)===otherId?0:(contact.unread||0)+1;this.users=[contact,...this.users.filter(u=>u!==contact)];this.filterUsers();}if(this.selected&&Number(this.selected.userId)===otherId&&!this.messages.some(x=>x.messageId===m.messageId)){this.messages=[...this.messages,m];}});
+    this.hub.on('OnlineUsers',(ids:string[])=>this.onlineIds=new Set(ids.map(String)));
+    this.hub.on('UserOnline',(id:string)=>{this.onlineIds.add(String(id));this.users=[...this.users];});
+    this.hub.on('UserOffline',(id:string)=>{this.onlineIds.delete(String(id));this.users=[...this.users];});
+    this.hub.on('ReceiveMessage',(m:any)=>{const otherId=Number(m.senderId)===Number(this.me.userId)?Number(m.receiverId):Number(m.senderId);const contact=this.users.find(u=>Number(u.userId)===otherId);if(contact){contact.lastMessage=m.message;contact.lastMessageAt=m.sentAt;contact.unread=Number(m.senderId)===Number(this.me.userId)||Number(this.selected?.userId)===otherId?0:(contact.unread||0)+1;this.users=[contact,...this.users.filter(u=>u!==contact)];this.filterUsers();}if(this.selected&&Number(this.selected.userId)===otherId){this.messages=this.messages.filter(x=>x.clientMessageId!==m.clientMessageId);if(!this.messages.some(x=>x.messageId===m.messageId))this.messages=[...this.messages,m];}});
     this.hub.onreconnected(()=>this.connected=true);this.hub.onclose(()=>this.connected=false);
     this.hub.start().then(()=>this.connected=true).catch(()=>this.connected=false);
   }
   filterUsers(){const q=this.search.toLowerCase();this.filtered=this.users.filter(u=>(u.userName+' '+u.userRole).toLowerCase().includes(q));}
   openChat(user:any){this.selected=user;user.unread=0;this.messages=[];this.loading=true;this.http.get<any[]>(this.api+'Chat/messages/'+user.userId,{headers:this.headers}).subscribe({next:r=>{this.messages=r;this.loading=false;},error:()=>this.loading=false});}
-  send(){const text=this.draft.trim();if(!text||!this.selected||!this.hub||!this.connected)return;this.draft='';this.hub.invoke('SendMessage',this.selected.userId,text).catch(()=>{this.draft=text;alert('Message could not be sent. Check your connection.');});}
+  send(){const text=this.draft.trim();if(!text||!this.selected||!this.hub||!this.connected)return;const id=crypto.randomUUID();this.draft='';this.messages=[...this.messages,{messageId:'temp-'+id,clientMessageId:id,senderId:this.me.userId,receiverId:this.selected.userId,message:text,sentAt:new Date(),pending:true}];this.hub.invoke('SendMessage',this.selected.userId,text,id).catch(()=>{this.messages=this.messages.filter(m=>m.clientMessageId!==id);this.draft=text;});}
   trackMessage(_:number,m:any){return m.messageId;}
 }
